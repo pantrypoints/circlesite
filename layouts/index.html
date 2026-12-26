@@ -1,0 +1,39 @@
+{{ define "main" }}
+<section class="bg-red py-16">
+  <div class="mx-auto w-[min(1080px,100%-2rem)] grid gap-8 md:grid-cols-2 md:items-center">
+    <div class="space-y-5">
+      <h1 class="text-[clamp(2rem,6vw,3.2rem)] font-bold leading-tight">{{ site.Title }}</h1>
+      <p class="max-w-xl text-xl">{{ site.Params.description }}</p>
+      <a class="inline-block cursor-pointer rounded-lg px-6 py-2.5 font-semibold bg-teal-800 text-white hover:bg-teal-500 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-teal-400" href="{{ "contact/" | relURL }}">Get involved</a>
+    </div>
+
+    <div class="relative aspect-video overflow-hidden rounded-xl shadow-xl ring-1 ring-white/20">
+      <iframe
+        class="absolute inset-0 h-full w-full"
+        src="https://www.youtube-nocookie.com/embed/HFqltUWhzfE"
+        title="YouTube video"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<div class="mx-auto w-[min(1080px,100%-2rem)]">
+  {{ range slice "food-rescues" "feeding" }}
+    {{ with site.GetPage . }}
+      <section class="py-8">
+        <div class="mb-4 flex items-center justify-between gap-4">
+          <h2 class="text-2xl font-bold text-blue-950">{{ .Title }}</h2>
+          <a class="text-blue-700 underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-teal-400" href="{{ .RelPermalink }}">See all →</a>
+        </div>
+        <div class="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-6">
+          {{ range first 3 .RegularPages.ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}
+        </div>
+      </section>
+    {{ end }}
+  {{ end }}
+</div>
+{{ end }}

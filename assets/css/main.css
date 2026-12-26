@@ -1,0 +1,17 @@
+@import "tailwindcss" source(none);
+@source "hugo_stats.json";
+@source "assets/js/search.js";
+
+/* Markdown output has no classes of its own, so style it here with Tailwind utilities. */
+@layer components {
+  .content {
+    @apply space-y-4;
+    h2 { @apply pt-2 text-2xl font-bold text-blue-950; }
+    h3 { @apply text-xl font-bold text-blue-950; }
+    a { @apply text-blue-700 underline; }
+    ul { @apply list-disc pl-6; }
+    ol { @apply list-decimal pl-6; }
+    blockquote { @apply border-l-4 border-teal-700 pl-4 text-slate-600; }
+    img { @apply rounded-lg; }
+  }
+}

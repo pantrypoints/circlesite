@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article class="mx-auto w-[min(760px,100%-2rem)] py-8">
+  <h1 class="my-4 text-3xl font-bold leading-tight text-blue-950">{{ .Title }}</h1>
+  {{ if .Section }}
+    <p class="text-sm text-slate-600">{{ .Date.Format "January 2, 2006" }}{{ with .Params.author }} · by {{ . }}{{ end }}</p>
+    {{ partial "terms.html" . }}
+  {{ end }}
+  {{ with .Params.image }}<img class="my-4 w-full rounded-xl" src="{{ strings.TrimPrefix "/" . | relURL }}" alt="{{ $.Title }}">{{ end }}
+  <div class="content">{{ .Content }}</div>
+  {{ $extra := complement (slice (.Params.image | default "")) (.Params.pics | default slice) }}
+  {{ with $extra }}
+    <div class="my-4 grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4">
+      {{ range $i, $src := . }}
+        <a href="{{ strings.TrimPrefix "/" $src | relURL }}"><img class="rounded-lg" src="{{ strings.TrimPrefix "/" $src | relURL }}" alt="{{ $.Title }}, photo {{ add $i 2 }}" loading="lazy"></a>
+      {{ end }}
+    </div>
+  {{ end }}
+</article>
+{{ end }}

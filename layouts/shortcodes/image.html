@@ -1,0 +1,32 @@
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $class := .Get "class" | default "" -}}
+{{- $title := .Get "title" | default "" -}}
+{{- $webp := .Get "webp" | default "true" -}}
+
+{{- if eq $webp "true" -}}
+  {{- $img := resources.Get $src -}}
+  {{- if $img -}}
+    {{- $webpImg := $img.Process "webp" -}}
+    <picture>
+      <source srcset="{{ $webpImg.RelPermalink }}" type="image/webp">
+      <img src="{{ $img.RelPermalink }}"
+           alt="{{ $alt }}"
+           {{ with $class }}class="{{ . }}"{{ end }}
+           {{ with $title }}title="{{ . }}"{{ end }}
+           loading="lazy">
+    </picture>
+  {{- else -}}
+    <img src="{{ $src }}"
+         alt="{{ $alt }}"
+         {{ with $class }}class="{{ . }}"{{ end }}
+         {{ with $title }}title="{{ . }}"{{ end }}
+         loading="lazy">
+  {{- end -}}
+{{- else -}}
+  <img src="{{ $src }}"
+       alt="{{ $alt }}"
+       {{ with $class }}class="{{ . }}"{{ end }}
+       {{ with $title }}title="{{ . }}"{{ end }}
+       loading="lazy">
+{{- end -}}

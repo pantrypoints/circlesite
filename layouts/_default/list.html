@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="mx-auto w-[min(1080px,100%-2rem)] py-8">
+  <h1 class="my-4 text-3xl font-bold leading-tight text-blue-950">{{ .Title }}</h1>
+  {{ with .Description }}<p class="mb-4 text-lg text-slate-600">{{ . }}</p>{{ end }}
+  <div class="content">{{ .Content }}</div>
+  <div class="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-6">
+    {{ $paginator := .Paginate .Pages.ByDate.Reverse }}
+    {{ range $paginator.Pages }}{{ partial "card.html" . }}{{ end }}
+  </div>
+  {{ if gt $paginator.TotalPages 1 }}{{ partial "pagination.html" . }}{{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,10 @@
+<article class="overflow-hidden rounded-xl border-t-4 border-teal-700 bg-white shadow-md">
+  {{ with .Params.image }}
+    <a href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true"><img class="aspect-[3/2] w-full object-cover" src="{{ strings.TrimPrefix "/" . | relURL }}" alt="" loading="lazy"></a>
+  {{ end }}
+  <div class="space-y-2 px-5 py-4">
+    <p class="text-sm text-slate-600">{{ with .Parent }}{{ .Title }} · {{ end }}{{ .Date.Format "January 2, 2006" }}</p>
+    <h3 class="text-xl font-bold leading-tight text-blue-950"><a class="hover:text-blue-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-teal-400" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p>{{ .Description }}</p>
+  </div>
+</article>
